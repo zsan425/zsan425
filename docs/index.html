@@ -6,17 +6,17 @@
   <meta name="theme-color" content="#060d22">
   <title>Under the stars · zsan425</title>
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="sky.css?v=night4">
-  <script src="sky.js?v=night4" defer></script>
+  <link rel="stylesheet" href="sky.css?v=glow5">
+  <script src="sky.js?v=glow5" defer></script>
 </head>
 <body>
 <main>
   <div class="landscape" aria-hidden="true"></div>
   <header>
-    <a class="home" href="https://github.com/zsan425"><img src="mark.svg" alt="" width="24" height="24">zsan425</a>
+    <a class="home" aria-label="zsan425 on GitHub" title="GitHub" href="https://github.com/zsan425"><img src="mark.svg" alt="" width="24" height="24"></a>
     <div class="tools">
       <button id="aurora" aria-pressed="false" aria-label="Aurora" title="Toggle northern lights"><svg width="23" height="21" viewBox="0 0 24 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M1 16Q6 6 12 11T23 5M2 19Q7 10 12 14T23 10M5 9V6M9 8V3M13 9V5M17 8V2M21 5V3"/></svg></button>
-      <button id="index" aria-haspopup="dialog">Projects <svg width="19" height="14" viewBox="0 0 19 14" aria-hidden="true"><path d="M0 4H19M4 10H19" stroke="currentColor"/></svg></button>
+      <button id="index" aria-haspopup="dialog" aria-label="Projects" title="Projects"><svg width="19" height="14" viewBox="0 0 19 14" aria-hidden="true"><path d="M0 4H19M4 10H19" stroke="currentColor"/></svg></button>
     </div>
   </header>
   <section id="map" aria-label="Select a star to explore a project">
@@ -31,10 +31,6 @@
     <small id="project-detail"></small>
     <a id="project-link">View repository <span aria-hidden="true">↗</span></a>
   </aside>
-  <footer>
-    <h1>The world is made of stars <span>and the boundless sky.</span></h1>
-    <p class="hint">Select a star to explore</p>
-  </footer>
   <nav hidden id="pager" aria-label="More projects"><button id="prev" aria-label="Previous stars">‹</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next stars">›</button></nav>
 </main>
 <dialog aria-labelledby="index-heading">

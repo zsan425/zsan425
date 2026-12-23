@@ -1,45 +1,51 @@
 * {box-sizing:border-box}
 :root {color-scheme:dark;--star:#9bdfff;--ease:cubic-bezier(.2,.72,.18,1);background:#060e1e;color:#f9f5e7;font:16px/1.55 system-ui,sans-serif}
-body,h1,h2,p {margin:0}
+body,h2,p {margin:0}
 [hidden] {display:none!important}
 main {isolation:isolate;position:relative;overflow:hidden;height:100vh;height:100svh;min-height:480px}
 .landscape,.landscape::before,.landscape::after,#map,#stars {position:absolute;inset:0}
 .landscape {z-index:-1;background:#07152c url(dusk.webp) center/100% 100%;transition:transform 1.25s var(--ease),filter 1s}
 .landscape::before {content:'';background:url(aurora.webp) center/100% 100%;opacity:0;transition:opacity 2.6s ease-in-out}
 .north .landscape::before {opacity:1}
-.landscape::after {content:'';background:linear-gradient(#03091b44,transparent 27%,transparent 71%,#02071434 79%,#020711d6),radial-gradient(ellipse,transparent 48%,#02081a36)}
-header,footer,.row,.home,.tools,button,nav {display:flex;align-items:center}
+.landscape::after {content:'';background:linear-gradient(#03091b44,transparent 27%,transparent 78%,#02071154),radial-gradient(ellipse,transparent 48%,#02081a36)}
+header,.row,.home,.tools,button,nav {display:flex;align-items:center}
 header {position:absolute;z-index:3;top:clamp(12px,3.6vh,54px);left:5%;right:5%;justify-content:space-between}
 a,button {color:inherit;text-decoration:none}
 button {font:inherit;cursor:pointer;border:0;background:none;padding:0;justify-content:center;min-width:44px;min-height:44px}
-.home {gap:10px;font:21px Georgia,serif;letter-spacing:.02em}
+.home {width:44px;height:44px;justify-content:center}
 .tools {gap:clamp(8px,1.3vw,24px)}
-#index {gap:12px;font:15px Georgia,serif;letter-spacing:.035em}
 #aurora {opacity:.78;transition:color .4s,opacity .4s}
 #aurora[aria-pressed=true],button:hover,#aurora:hover {color:#a0ffdb;opacity:1}
 :focus-visible {outline:2px solid var(--star);outline-offset:4px}
 .star {position:absolute;left:var(--x);top:var(--y);width:60px;height:60px;border-radius:50%;transform:translate(-50%,-50%);transition:left .94s var(--ease),top .94s var(--ease),opacity .55s}
 .gold {--star:#ffd48f}
 .gem,.gem::before,.gem::after,.star::before {position:absolute;pointer-events:none;content:''}
-.gem {width:6px;height:6px;border-radius:50%;background:white;box-shadow:0 0 5px 2px white,0 0 11px 4px var(--star),0 0 35px 12px var(--star);transition:transform .95s var(--ease)}
+/* The core remains legible over the aurora. The halo encodes repository stars. */
+.star {--power:.18;--tint:#a2ffe5;--spread:calc(11px + 36px * var(--power))}
+.star.gold {--tint:#ffe1a1}
+.gem {width:6px;height:6px;border-radius:50%;background:white;
+  box-shadow:0 0 5px 1px white,0 0 11px 2px var(--star),0 0 var(--spread) calc(var(--power) * 14px) var(--star);
+  opacity:calc(.74 + .26 * var(--power));transform:scale(calc(.55 + .61 * var(--power)));
+  transition:transform .87s var(--ease),opacity .45s,box-shadow .58s}
 .gem::before,.gem::after {inset:-18px -13px;clip-path:polygon(50% 0,54% 38%,61% 46%,100% 50%,61% 54%,54% 62%,50% 100%,46% 62%,39% 54%,0 50%,39% 46%,46% 38%);background:linear-gradient(transparent,#fff 41%,white 59%,transparent)}
 .gem::after {transform:rotate(45deg) scale(.52);opacity:.62}
-.star::before {inset:6px;border:1px solid var(--star);border-radius:50%;animation:pulse 5.4s ease-out infinite}
-.star:nth-child(even)::before {animation-delay:-2.7s}
-@keyframes pulse {0%,100%{opacity:0;transform:scale(.44)}18%{opacity:.46}77%,100%{opacity:0;transform:scale(1.28)}}
-.label {position:absolute;top:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(31vw,280px);text-shadow:0 1px 4px #020617,0 0 16px #020617;font-size:14px;opacity:0;transition:opacity .28s}
-.star:is(:hover,:focus-visible) .gem {transform:scale(1.42)}
+.star::before {inset:-32px;background:radial-gradient(closest-side,var(--star),transparent 95%);
+  opacity:calc(.06 + .46 * var(--power));transition:opacity .45s,transform .7s;transform:scale(calc(.55 + .7 * var(--power)))}
+.star:is(:hover,:focus-visible){z-index:1}
+.label {position:absolute;top:calc(100% + 4px);white-space:normal;overflow-wrap:anywhere;width:max-content;
+  max-width:min(72vw,310px);left:50%;transform:translateX(clamp(calc(14px - var(--anchor)), -50%, calc(100vw - var(--anchor) - 100% - 14px)));
+  text-shadow:0 1px 4px #020617,0 0 14px #020617;color:var(--tint);font:600 clamp(14px,1.36vw,20px)/1.25 system-ui;
+  opacity:0;pointer-events:none;transition:opacity .22s}
+.star:is(:hover,:focus-visible) .gem {opacity:1;transform:scale(calc(1.15 + .45 * var(--power)))}
 .star:is(:hover,:focus-visible) .label {opacity:1}
-footer {position:absolute;inset:auto 4% 4.5%;flex-direction:column;gap:clamp(9px,1.7vh,24px);text-align:center;text-shadow:0 1px 8px #020719;pointer-events:none;transition:opacity .5s}
-h1 {font:italic clamp(22px,2.15vw,42px)/1.24 Georgia,serif;letter-spacing:.005em}
-.hint,#kind {font:500 11px/1.4 system-ui;letter-spacing:.17em;text-transform:uppercase;color:#c4d5df}
+#kind {font:500 11px/1.4 system-ui;letter-spacing:.17em;text-transform:uppercase;color:#c4d5df}
 nav {position:absolute;right:4%;bottom:4%;gap:4px;font-size:13px}
 nav button,#close,#dismiss {font:26px Georgia,serif}
 .focused .landscape {transform:scale(1.075);filter:brightness(.51) saturate(.86) blur(2px)}
-.focused footer,.focused nav,.focused .star:not(.selected) {opacity:0;pointer-events:none}
+.focused nav,.focused .star:not(.selected) {opacity:0;pointer-events:none}
 .star.selected {left:30%;top:47%;z-index:2}
-.star.selected .gem {transform:scale(4.3);box-shadow:0 0 4px white,0 0 10px 2px var(--star),0 0 39px 7px var(--star)}
-.star.selected::before {animation:none;transform:scale(3.65);border-width:.25px;opacity:.25;transition:transform 1.1s var(--ease)}
+.star.selected .gem {opacity:1;transform:scale(4.3);box-shadow:0 0 4px white,0 0 10px 2px var(--star),0 0 39px 7px var(--star)}
+.star.selected::before {transform:scale(2.5);opacity:.31;transition:transform 1.1s var(--ease)}
 .star.selected .label {display:none}
 #focus {position:absolute;left:48%;top:48%;transform:translateY(-50%);max-height:72%;width:min(45%,510px);padding:25px clamp(24px,3vw,44px) 32px;background:linear-gradient(130deg,#061626e8,#06111ebd);border:1px solid #deefff2b;backdrop-filter:blur(22px);border-radius:14px;overflow:auto;overflow-wrap:anywhere;animation:reveal .62s .23s var(--ease) backwards;outline:none}
 @keyframes reveal {from {opacity:0;translate:0 12px}to {opacity:1;translate:0 0}}
@@ -61,9 +67,8 @@ dialog::backdrop {background:#02091399;backdrop-filter:blur(9px)}
 noscript {position:absolute;left:10%;right:10%;top:42%;text-align:center}
 @media(max-aspect-ratio:4/5){.landscape {background-image:url(dusk-tall.webp)}.landscape::before {background-image:url(aurora-tall.webp)}}
 @media(max-width:760px),(max-aspect-ratio:1/1){
-  header {left:6%;right:6%}.home {font-size:19px;gap:7px}#index {font-size:14px;gap:9px}
-  footer {bottom:5.2%}h1 {font-size:clamp(19px,5.4vw,27px)}h1 span {display:block}.hint {font-size:10px}
-  nav {bottom:19%;right:3%}.label {max-width:50vw}
+  header {left:4%;right:4%}
+  nav {bottom:19%;right:3%}
   .star.selected {left:50%;top:26%}.star.selected .gem {transform:scale(2.85)}.star.selected::before {transform:scale(2.3)}
   #focus {left:50%;top:40%;transform:translateX(-50%);width:min(90%,460px);max-height:56%;padding:20px 22px 23px}
   #focus h2 {margin:12px 0;font-size:27px}#focus p {font-size:14px}#project-link {margin-top:14px}
