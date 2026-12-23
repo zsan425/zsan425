@@ -1,10 +1,10 @@
 'use strict';
 const owner = 'zsan425';
 const known = [
-  {repo:'zsan425/rk3588-dual-pipeline', name:'RK3588 Dual Pipeline', stars:0,
-    description:'A Linux camera pipeline for simultaneous H.264 recording and NPU inference on the Orange Pi 5.', detail:'C++17 · V4L2 · RKMPP · RKNN'},
-  {repo:'zsan425/ra6t2-freertos-battery-swap', name:'RA6T2 Battery Swap', stars:1,
-    description:'An automated battery swap system with two Renesas microcontrollers for motion control and battery management.', detail:'C · FreeRTOS · RA6T2 · RA2E1'}
+  {repo:'zsan425/rk3588-dual-pipeline', name:'RK3588 Dual Pipeline', chip:'RK3588', stars:0,
+    description:'One camera feed powers H.264 recording and NPU inference in parallel on the Orange Pi 5.', detail:'C++17 · V4L2 · RKMPP · RKNN'},
+  {repo:'zsan425/ra6t2-freertos-battery-swap', name:'RA6T2 Battery Swap', chip:'RA6T2', stars:1,
+    description:'Two Renesas microcontrollers coordinate motion and battery management for automated swaps.', detail:'C · FreeRTOS · RA6T2 · RA2E1'}
 ];
 // Size is visual only. A missing count keeps the smallest visible marker.
 function starSize(count) {
@@ -33,6 +33,7 @@ function dismiss(restore = true) {
     selected.classList.remove('selected');
     selected.setAttribute('aria-expanded', 'false');
     main.classList.remove('focused');
+    byId('dismiss').hidden = true;
     panel.hidden = true;
     for (const star of stars.children) star.inert = false;
     byId('pager').inert = false;
@@ -54,12 +55,14 @@ function selectStar(star,p) {
   star.setAttribute('aria-expanded','true');
   for (const other of stars.children) other.inert = other !== star;
   byId('pager').inert = true;
-  byId('kind').textContent = p.merged ? 'Merged contribution' : 'Personal project';
-  byId('project-name').textContent = p.name;
+  const title = byId('project-name');
+  if (p.chip) title.replaceChildren(element('span','chip',p.chip),p.name.slice(p.chip.length));
+  else title.textContent = p.name;
   byId('project-description').textContent = p.description;
   byId('project-detail').textContent = p.detail;
   byId('project-link').href = 'https://github.com/' + p.repo;
   main.classList.add('focused');
+  byId('dismiss').hidden = false;
   panel.classList.toggle('gold',!!p.merged);
   panel.hidden = false;
   panel.scrollTop = 0;
