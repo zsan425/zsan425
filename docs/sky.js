@@ -37,7 +37,9 @@ function show(link) {
   card.classList.remove('down');
   const box = card.getBoundingClientRect();
   const center = link.getBoundingClientRect().top;
-  if (box.top < byId('index').getBoundingClientRect().bottom + 8 && center + box.height + 100 < innerHeight - 50) card.classList.add('down');
+  const title = document.querySelector('h1').getBoundingClientRect();
+  const ceiling = box.left < title.right ? title.bottom : byId('index').getBoundingClientRect().bottom;
+  if (box.top < ceiling + 8 && center + box.height + 100 < map.clientHeight - 50) card.classList.add('down');
   const shift = Math.max(12 - box.left, Math.min(innerWidth - box.right - 12, 0));
   card.style.left = 'calc(50% + ' + shift + 'px)';
 }
@@ -138,7 +140,7 @@ function catalogue(repos,prs) {
     const item = known.find(p=>p.repo===r.full_name) || {repo:r.full_name,name:r.name,description:(r.description || r.full_name).slice(0,160),detail:r.language || 'Personal project'};
     result.set(r.full_name,item);
   }
-  const list = [...result.values()].sort((a,b)=>(known.indexOf(b)>=0)-(known.indexOf(a)>=0) || known.indexOf(a)-known.indexOf(b));
+  const list = [...known.filter(p=>result.has(p.repo)), ...[...result.values()].filter(p=>!known.includes(p))];
   for(const pr of prs) {
     if(!pr.pull_request?.merged_at || pr.user.login.toLowerCase()!==owner) continue;
     const repo = pr.repository_url.match(/^https:\/\/api\.github\.com\/repos\/([\w.-]+\/[\w.-]+)$/)?.[1];

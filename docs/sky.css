@@ -30,6 +30,8 @@ h1 i {color:#bbddff}
 .active .gem {transform:scale(1.16)}
 .card {position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%); width:min(308px,88vw); background:#071428f5; border:1px solid #b3d5ff52; border-radius:16px; padding:17px 20px; box-shadow:0 12px 50px #03081e77; color:#d4dfef; font-size:14px; visibility:hidden; opacity:0; transition:opacity .15s; overflow-wrap:anywhere}
 .card.down {top:calc(100% + 35px);bottom:auto}
+.card::before {content:"";position:absolute;top:100%;left:0;right:0;height:12px}
+.card.down::before {top:auto;bottom:100%;height:36px}
 .card b,.item b {display:block; color:white; font-size:16px; margin-bottom:5px}
 .card small,.item small {display:block;color:var(--star);font-size:12px;letter-spacing:.04em;margin-top:9px}
 .active .card {opacity:1;visibility:visible}
