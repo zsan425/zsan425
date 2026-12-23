@@ -20,23 +20,25 @@ button {font:inherit;cursor:pointer;border:0;background:none;padding:0;justify-c
 .star {position:absolute;left:var(--x);top:var(--y);width:60px;height:60px;border-radius:50%;transform:translate(-50%,-50%);transition:left .94s var(--ease),top .94s var(--ease),opacity .55s}
 .gold {--star:#ffd48f}
 .gem,.gem::before,.gem::after,.star::before {position:absolute;pointer-events:none;content:''}
-/* The core remains legible over the aurora. The halo encodes repository stars. */
-.star {--power:.18;--tint:#a2ffe5;--spread:calc(11px + 36px * var(--power))}
+/* The entire 60px target remains usable at all three sizes. */
+.star {--size:.68;--glow:.16;--tint:#a2ffe5}
+.star[data-size="medium"] {--size:.92;--glow:.23}
+.star[data-size="large"] {--size:1.18;--glow:.31}
 .star.gold {--tint:#ffe1a1}
 .gem {width:6px;height:6px;border-radius:50%;background:white;
-  box-shadow:0 0 5px 1px white,0 0 11px 2px var(--star),0 0 var(--spread) calc(var(--power) * 14px) var(--star);
-  opacity:calc(.74 + .26 * var(--power));transform:scale(calc(.55 + .61 * var(--power)));
+  box-shadow:0 0 5px 1px white,0 0 11px 2px var(--star),0 0 22px 4px var(--star);
+  opacity:.92;transform:scale(var(--size));
   transition:transform .87s var(--ease),opacity .45s,box-shadow .58s}
 .gem::before,.gem::after {inset:-18px -13px;clip-path:polygon(50% 0,54% 38%,61% 46%,100% 50%,61% 54%,54% 62%,50% 100%,46% 62%,39% 54%,0 50%,39% 46%,46% 38%);background:linear-gradient(transparent,#fff 41%,white 59%,transparent)}
 .gem::after {transform:rotate(45deg) scale(.52);opacity:.62}
 .star::before {inset:-32px;background:radial-gradient(closest-side,var(--star),transparent 95%);
-  opacity:calc(.06 + .46 * var(--power));transition:opacity .45s,transform .7s;transform:scale(calc(.55 + .7 * var(--power)))}
+  opacity:var(--glow);transition:opacity .45s,transform .7s;transform:scale(var(--size))}
 .star:is(:hover,:focus-visible){z-index:1}
 .label {position:absolute;top:calc(100% + 4px);white-space:normal;overflow-wrap:anywhere;width:max-content;
   max-width:min(72vw,310px);left:50%;transform:translateX(clamp(calc(14px - var(--anchor)), -50%, calc(100vw - var(--anchor) - 100% - 14px)));
   text-shadow:0 1px 4px #020617,0 0 14px #020617;color:var(--tint);font:600 clamp(14px,1.36vw,20px)/1.25 system-ui;
   opacity:0;pointer-events:none;transition:opacity .22s}
-.star:is(:hover,:focus-visible) .gem {opacity:1;transform:scale(calc(1.15 + .45 * var(--power)))}
+.star:is(:hover,:focus-visible) .gem {opacity:1;transform:scale(calc(var(--size) + .38))}
 .star:is(:hover,:focus-visible) .label {opacity:1}
 #kind {font:500 11px/1.4 system-ui;letter-spacing:.17em;text-transform:uppercase;color:#c4d5df}
 nav {position:absolute;right:4%;bottom:4%;gap:4px;font-size:13px}

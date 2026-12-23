@@ -6,10 +6,10 @@ const known = [
   {repo:'zsan425/ra6t2-freertos-battery-swap', name:'RA6T2 Battery Swap', stars:1,
     description:'An automated battery swap system with two Renesas microcontrollers for motion control and battery management.', detail:'C · FreeRTOS · RA6T2 · RA2E1'}
 ];
-// Sublinear response: even a first star makes a visible difference.
-function brightness(count) {
-  if (!Number.isSafeInteger(count) || count < 0) return .18;
-  return .11 + .89 * Math.sqrt(Math.min(1, Math.log1p(count) / Math.log1p(100000)));
+// Size is visual only. A missing count keeps the smallest visible marker.
+function starSize(count) {
+  if (!Number.isSafeInteger(count) || count < 100) return 'small';
+  return count > 1000 ? 'large' : 'medium';
 }
 const byId = id => document.getElementById(id);
 const main = document.querySelector('main');
@@ -66,7 +66,7 @@ function selectStar(star,p) {
   panel.focus({preventScroll:true});
 }
 function illuminate(star,p) {
-  star.style.setProperty('--power',brightness(p.stars).toFixed(4));
+  star.dataset.size = starSize(p.stars);
   if (!p.merged || p.stars !== undefined) return;
   // The PR search does not return repository popularity. Resolve visible stars only.
   fetch('https://api.github.com/repos/'+p.repo, {credentials:'omit',referrerPolicy:'no-referrer'})
@@ -74,7 +74,7 @@ function illuminate(star,p) {
     .then(r=>{
       if (!r || !Number.isSafeInteger(r.stargazers_count)) return;
       p.stars = r.stargazers_count;
-      if (star.isConnected) star.style.setProperty('--power',brightness(p.stars).toFixed(4));
+      if (star.isConnected) star.dataset.size = starSize(p.stars);
     }).catch(()=>{});
 }
 function draw() {
