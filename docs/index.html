@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060d24">
+  <title>Project Atlas · zsan425</title>
+  <link rel="stylesheet" href="sky.css">
+  <link rel="icon" href="mark.svg">
+  <script src="sky.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <a class="home" href="https://github.com/zsan425"><img src="mark.svg" alt="" width="34" height="34">zsan425</a>
+    <button id="index" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>Project index</button>
+  </header>
+  <h1>Project <i>Atlas</i></h1>
+  <section id="map" aria-label="Project stars">
+    <svg id="lines" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+    <div id="stars"></div>
+  </section>
+  <nav hidden id="pager" aria-label="Atlas pages"><button id="prev" aria-label="Previous stars">‹</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next stars">›</button></nav>
+  <footer>
+    <div class="legend"><span>Personal project</span><span class="gold">Merged contribution</span></div>
+    <div class="hint"><span class="mouse">Hover to preview · Click to open</span><span class="touch">Tap to preview · Tap again to open</span></div>
+  </footer>
+  <noscript><p><a href="https://github.com/zsan425/rk3588-dual-pipeline">RK3588 Dual Pipeline</a> · <a href="https://github.com/zsan425/ra6t2-freertos-battery-swap">RA6T2 Battery Swap</a></p></noscript>
+</main>
+<dialog aria-labelledby="index-heading">
+  <div class="row"><h2 id="index-heading">Project index</h2><button id="close" aria-label="Close project index">×</button></div>
+  <div id="entries"></div>
+</dialog>
+</body>
+</html>
