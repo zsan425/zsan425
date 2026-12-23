@@ -1,0 +1,8 @@
+{
+  "min_stars": 1000,
+  "max_pinned": 6,
+  "require_merged_pull_request": true,
+  "approved_repositories": []
+}
+
+

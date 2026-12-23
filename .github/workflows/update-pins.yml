@@ -1,0 +1,28 @@
+name: Manage profile pins
+
+on:
+  workflow_dispatch:
+    inputs: {}
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions: {}
+
+jobs:
+  pins:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan and optionally add profile pins
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: |
+          python3 .github/scripts/pin_manager.py --policy .github/pin-policy.json | tee pin-candidates.json
+      - name: Upload candidate report
+        uses: actions/upload-artifact@v4
+        with:
+          name: pin-candidates
+          path: pin-candidates.json
