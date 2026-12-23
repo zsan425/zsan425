@@ -16,8 +16,8 @@ const main = document.querySelector('main');
 const stars = byId('stars'), dialog = document.querySelector('dialog'), panel = byId('focus');
 const narrow = matchMedia('(max-width:760px), (max-aspect-ratio:1/1)');
 const layouts = {
-  wide: [[37,26],[71,42],[53,49],[84,18],[13,40],[57,18]],
-  narrow: [[43,29],[72,48],[24,47],[78,23]]
+  wide: [[35,23],[67,39],[48,55],[74,15],[25,41],[52,13]],
+  narrow: [[34,24],[66,44],[39,52],[61,16]]
 };
 let projects = known, page = 0, active = null, pending = null;
 function element(tag, cls, text) {
