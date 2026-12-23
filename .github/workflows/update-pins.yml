@@ -15,7 +15,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - name: Scan and optionally add profile pins
+      - name: Scan profile pin candidates
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
@@ -26,3 +26,4 @@ jobs:
         with:
           name: pin-candidates
           path: pin-candidates.json
+
