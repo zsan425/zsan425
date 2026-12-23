@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">A quiet starry sky</title>
+  <desc id="desc">A dark blue night sky with stars, a crescent moon, and a soft horizon glow.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050816"/>
+      <stop offset="0.62" stop-color="#0b1838"/>
+      <stop offset="1" stop-color="#162b59"/>
+    </linearGradient>
+    <radialGradient id="horizon" cx="50%" cy="100%" r="70%">
+      <stop offset="0" stop-color="#6e9edb" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#6e9edb" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="300" rx="18" fill="url(#sky)"/>
+  <ellipse cx="600" cy="300" rx="560" ry="180" fill="url(#horizon)"/>
+  <g fill="#f8fbff" filter="url(#glow)">
+    <circle cx="92" cy="62" r="1.8"/><circle cx="166" cy="142" r="1.2"/>
+    <circle cx="244" cy="54" r="1.5"/><circle cx="318" cy="112" r="1.1"/>
+    <circle cx="402" cy="38" r="1.8"/><circle cx="476" cy="164" r="1.2"/>
+    <circle cx="560" cy="82" r="1.4"/><circle cx="646" cy="36" r="1.1"/>
+    <circle cx="732" cy="132" r="1.8"/><circle cx="812" cy="64" r="1.2"/>
+    <circle cx="894" cy="168" r="1.5"/><circle cx="978" cy="50" r="1.2"/>
+    <circle cx="1084" cy="118" r="1.8"/><circle cx="1142" cy="206" r="1.1"/>
+    <circle cx="130" cy="224" r="1.1"/><circle cx="366" cy="222" r="1.3"/>
+    <circle cx="694" cy="220" r="1.1"/><circle cx="1036" cy="238" r="1.4"/>
+  </g>
+  <g fill="#dcecff" opacity="0.78">
+    <circle cx="206" cy="92" r="0.8"/><circle cx="286" cy="188" r="0.7"/>
+    <circle cx="528" cy="124" r="0.8"/><circle cx="770" cy="188" r="0.7"/>
+    <circle cx="934" cy="96" r="0.8"/><circle cx="1120" cy="74" r="0.7"/>
+  </g>
+  <g transform="translate(930 52)">
+    <circle cx="0" cy="0" r="34" fill="#fff4c7"/>
+    <circle cx="15" cy="-9" r="34" fill="#0a1735"/>
+  </g>
+  <path d="M0 270 C180 244 330 286 505 264 S850 244 1200 270 V300 H0Z" fill="#050b1d" opacity="0.74"/>
+</svg>
