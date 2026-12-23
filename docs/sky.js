@@ -7,116 +7,100 @@ const known = [
     description:'An automated battery swap system with two Renesas microcontrollers for motion control and battery management.', detail:'C · FreeRTOS · RA6T2 · RA2E1'}
 ];
 const byId = id => document.getElementById(id);
-const map = byId('map'), stars = byId('stars'), dialog = document.querySelector('dialog');
-const narrow = matchMedia('(max-width: 760px), (max-aspect-ratio: 1/1)');
+const main = document.querySelector('main');
+const stars = byId('stars'), dialog = document.querySelector('dialog'), panel = byId('focus');
+const narrow = matchMedia('(max-width:760px), (max-aspect-ratio:1/1)');
 const layouts = {
-  wide: [[31,45],[68,36],[51,58],[15,61],[87,55],[54,20]],
-  narrow: [[33,34],[65,54],[33,65]]
+  wide: [[37,26],[71,42],[53,49],[84,18],[13,40],[57,18]],
+  narrow: [[43,29],[72,48],[24,47],[78,23]]
 };
-let projects = known, page = 0, active, touchPreview, pending;
-function element(tag, style, text) {
+let projects = known, page = 0, active = null, pending = null;
+function element(tag, cls, text) {
   const node = document.createElement(tag);
-  node.className = style;
+  node.className = cls;
   if (text) node.textContent = text;
   return node;
 }
-function dismiss() {
-  active?.classList.remove('active');
-  active = touchPreview = null;
-  if (pending) { const next = pending; pending = null; update(next); }
-}
-function show(link) {
-  if (active !== link) {
-    active?.classList.remove('active');
-    touchPreview = null;
-    active = link;
+function dismiss(restore = true) {
+  const selected = active;
+  active = null;
+  if (selected) {
+    selected.classList.remove('selected');
+    selected.setAttribute('aria-expanded', 'false');
+    main.classList.remove('focused');
+    panel.hidden = true;
+    for (const star of stars.children) star.inert = false;
+    byId('pager').inert = false;
   }
-  link.classList.add('active');
-  const card = link.querySelector('.card');
-  card.style.left = '50%';
-  card.classList.remove('down');
-  const box = card.getBoundingClientRect();
-  const center = link.getBoundingClientRect().top;
-  const title = document.querySelector('h1').getBoundingClientRect();
-  const ceiling = box.left < title.right ? title.bottom : byId('index').getBoundingClientRect().bottom;
-  if (box.top < ceiling + 8 && center + box.height + 100 < map.clientHeight - 50) card.classList.add('down');
-  const shift = Math.max(12 - box.left, Math.min(innerWidth - box.right - 12, 0));
-  card.style.left = 'calc(50% + ' + shift + 'px)';
-}
-function projectLink(p, indexEntry) {
-  const link = element('a', (indexEntry ? 'item' : 'star') + (p.merged ? ' gold' : ''));
-  link.href = 'https://github.com/' + p.repo;
-  const info = element('span', indexEntry ? 'description' : 'card');
-  info.append(element('b','', p.name + (indexEntry ? '' : ' ↗')), document.createTextNode(p.description), element('small','',p.detail));
-  if (!indexEntry) {
-    const label = element('span','label',p.name);
-    const updateLabel = () => {
-      const max = narrow.matches ? Math.min(195, map.clientWidth*.59) : map.clientWidth*.26;
-      label.style.maxWidth = max + 'px';
-      label.style.overflow = 'hidden';
-      label.style.textOverflow = 'ellipsis';
-    };
-    updateLabel();
-    link.append(element('span','gem'), label);
-    link.setAttribute('aria-label',p.name + '. ' + p.description + ' ' + p.detail + '. Open repository.');
-    let touch = false;
-    link.onpointerdown = e => { touch = e.pointerType === 'touch' || e.pointerType === 'pen'; };
-    link.onpointerenter = e => { if (e.pointerType === 'mouse') show(link); };
-    link.onpointerleave = e => { if (e.pointerType === 'mouse' && active === link && document.activeElement !== link) dismiss(); };
-    link.onfocus = () => show(link);
-    link.onblur = () => { if (active === link) dismiss(); };
-    link.onclick = e => {
-      if (touch && e.detail && touchPreview !== link) {
-        e.preventDefault(); show(link); touchPreview = link;
-      }
-      touch = false;
-    };
+  if (pending && !dialog.open) {
+    const next = pending;
+    pending = null;
+    update(next);
   }
-  link.append(info);
-  return link;
+  if (selected && restore) {
+    const target = [...stars.children].find(s=>s.dataset.repo === selected.dataset.repo);
+    (target || byId('index')).focus({preventScroll:true});
+  }
+}
+function selectStar(star,p) {
+  if (active === star) return dismiss();
+  active = star;
+  star.classList.add('selected');
+  star.setAttribute('aria-expanded','true');
+  for (const other of stars.children) other.inert = other !== star;
+  byId('pager').inert = true;
+  byId('kind').textContent = p.merged ? 'Merged contribution' : 'Personal project';
+  byId('project-name').textContent = p.name;
+  byId('project-description').textContent = p.description;
+  byId('project-detail').textContent = p.detail;
+  byId('project-link').href = 'https://github.com/' + p.repo;
+  main.classList.add('focused');
+  panel.classList.toggle('gold',!!p.merged);
+  panel.hidden = false;
+  panel.scrollTop = 0;
+  panel.focus({preventScroll:true});
 }
 function draw() {
   const positions = narrow.matches ? layouts.narrow : layouts.wide;
-  const size = positions.length, pages = Math.ceil(projects.length / size);
+  const size = positions.length, pages = Math.max(1, Math.ceil(projects.length/size));
   page = (page + pages) % pages;
   byId('pager').hidden = pages < 2;
   byId('count').textContent = (page+1) + ' / ' + pages;
-  const subset = projects.slice(page*size, (page+1)*size);
   stars.replaceChildren();
-  subset.forEach((p,i) => {
-    const a = projectLink(p,false);
-    a.style.left = positions[i][0] + '%'; a.style.top = positions[i][1] + '%';
-    stars.append(a);
+  projects.slice(page*size, (page+1)*size).forEach((p,i) => {
+    const star = element('button',p.merged ? 'star gold' : 'star');
+    star.dataset.repo = p.repo;
+    star.setAttribute('aria-label',p.name);
+    star.setAttribute('aria-expanded','false');
+    star.setAttribute('aria-controls','focus');
+    star.style.setProperty('--x',positions[i][0]+'%');
+    star.style.setProperty('--y',positions[i][1]+'%');
+    star.append(element('span','gem'), element('span','label',p.name));
+    star.onclick = () => selectStar(star,p);
+    stars.append(star);
   });
-  const svg = byId('lines');
-  svg.replaceChildren();
-  const points = narrow.matches ? [[12,28],[33,34],[51,31],[49,43],[76,46],[65,54],[83,62]] : [[12,39],[22,47],[31,45],[41,36],[49,41],[58,29],[68,36],[79,32],[89,42]];
-  const line = document.createElementNS(svg.namespaceURI,'polyline');
-  line.setAttribute('points',points.join(' '));
-  line.setAttribute('vector-effect','non-scaling-stroke');
-  line.setAttribute('stroke-dasharray','3 5');
-  svg.append(line);
-  for (const [x,y] of points) {
-    const dot = element('span','dot');
-    dot.style.cssText='position:absolute;width:4px;height:4px;border-radius:50%;background:#ecf9ff;box-shadow:0 0 7px #8fcfff;transform:translate(-50%,-50%);pointer-events:none;left:'+x+'%;top:'+y+'%';
-    stars.prepend(dot);
-  }
 }
 function update(next) {
-  if (dialog.open || active) { pending = next; return; }
+  if (dialog.open || active) {pending = next;return;}
   projects = next;
-  byId('entries').replaceChildren(...projects.map(p=>projectLink(p,true)));
+  byId('entries').replaceChildren(...projects.map(p=>{
+    const link = element('a',p.merged ? 'item gold' : 'item');
+    link.href = 'https://github.com/' + p.repo;
+    link.append(element('b','',p.name + ' ↗'),document.createTextNode(p.description),element('small','',p.detail));
+    return link;
+  }));
   draw();
 }
-byId('index').onclick = () => { dismiss(); dialog.showModal(); };
+byId('aurora').onclick = e => e.currentTarget.setAttribute('aria-pressed',String(main.classList.toggle('north')));
+byId('index').onclick = () => {dismiss(false);dialog.showModal();};
 byId('close').onclick = () => dialog.close();
-dialog.onclose = dismiss;
-byId('prev').onclick = () => { dismiss(); page--; draw(); };
-byId('next').onclick = () => { dismiss(); page++; draw(); };
-document.addEventListener('pointerdown',e=>{ if (!e.target.closest('.star')) dismiss(); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape') dismiss(); });
-narrow.onchange = () => {dismiss();page=0;draw();};
-window.addEventListener('resize',()=>{ if(active) show(active); });
+dialog.onclose = () => dismiss(false);
+byId('dismiss').onclick = () => dismiss();
+byId('prev').onclick = () => {page--; draw();};
+byId('next').onclick = () => {page++; draw();};
+byId('map').onclick = e => {if (!e.target.closest('.star')) dismiss(false);};
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && active) dismiss();});
+narrow.onchange = () => {dismiss(false);page=0;draw();};
 update(known);
 
 // Anonymous requests only. Preserve the verified starting map on network failure.
