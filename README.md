@@ -1,1 +1,1 @@
-世界是星辰和繁空
+The world is made of stars and the boundless sky.
