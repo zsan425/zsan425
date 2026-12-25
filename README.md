@@ -4,6 +4,6 @@
 
 ### Open source contribution
 
-<a href="https://github.com/alibaba/open-code-review/pull/2444"><img src="./assets/merged.svg" width="18" height="18" alt="View merged pull request"></a> &nbsp;**[alibaba/open-code-review](https://github.com/alibaba/open-code-review)** &nbsp;·&nbsp; [Merged PR #2444 ↗](https://github.com/alibaba/open-code-review/pull/2444)
+**[alibaba/open-code-review](https://github.com/alibaba/open-code-review)** &nbsp; <a href="https://github.com/alibaba/open-code-review/pull/2444"><img src="./assets/merged.svg" width="16" height="16" alt="">&nbsp;Merged&nbsp;PR&nbsp;#2444</a>
 
 I fixed a bug that let queued reviews start after the token budget ran out.
