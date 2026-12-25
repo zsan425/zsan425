@@ -3,75 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#060d22">
-  <title>Projects &amp; contributions · zsan425</title>
-  <meta name="description" content="Explore zsan425’s open-source contributions and projects, from Alibaba Open Code Review to embedded systems and NPU inference.">
+  <meta name="theme-color" content="#081320">
+  <title>Open Code Review · Two fixes by zsan425</title>
+  <meta name="description" content="Compare two merged fixes in alibaba/open-code-review. See what happens when the token budget changes during a wait and why a 40-byte Windows buffer needs 8-byte alignment.">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="sky.css?v=horizon1">
-  <script src="sky.js?v=horizon1" defer></script>
+  <link rel="stylesheet" href="cases.css">
+  <script src="cases.js" defer></script>
 </head>
 <body>
-<main>
-  <div class="landscape" aria-hidden="true"></div>
+  <svg class="icons" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12"/></symbol>
+    <symbol id="merge" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2.6"/><circle cx="6" cy="20" r="2.6"/><circle cx="18" cy="12" r="2.6"/><path d="M6 6.6v10.8M6 7c0 3 3.4 5 9.4 5"/></symbol>
+  </svg>
   <header>
-    <a class="home" aria-label="zsan425 on GitHub" title="GitHub" href="https://github.com/zsan425"><img src="mark.svg" alt="" width="24" height="24">zsan425</a>
-    <div class="tools">
-      <button id="aurora" aria-pressed="false" aria-label="Aurora" title="Toggle northern lights"><svg width="23" height="21" viewBox="0 0 24 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M1 16Q6 6 12 11T23 5M2 19Q7 10 12 14T23 10M5 9V6M9 8V3M13 9V5M17 8V2M21 5V3"/></svg></button>
-      <button id="index" aria-haspopup="dialog" aria-label="Projects">Projects<svg width="19" height="14" viewBox="0 0 19 14" aria-hidden="true"><path d="M0 4H19M4 10H19" stroke="currentColor"/></svg></button>
-    </div>
+    <a class="signature" href="https://github.com/zsan425"><img width="24" height="24" src="mark.svg" alt="">zsan425</a>
+    <nav aria-label="On this page"><a href="#budget">Token budget</a><a href="#alignment">Windows cache</a></nav>
+    <a href="sky.html">Project sky <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </header>
-  <section id="map" aria-label="Select a star to explore a project">
-    <svg class="trail" viewBox="0 0 560 360" aria-hidden="true" fill="none">
-      <defs>
-        <linearGradient id="dust">
-          <stop stop-color="currentColor" stop-opacity="0"/>
-          <stop offset=".25" stop-color="currentColor" stop-opacity=".6"/>
-          <stop offset=".76" stop-color="currentColor" stop-opacity=".16"/>
-          <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <g transform="rotate(-22 280 180)">
-        <path stroke="url(#dust)" stroke-width=".9" d="M22 182 Q172 274 400 212 T465 134"/>
-        <path stroke="url(#dust)" stroke-width=".65" d="M110 216 Q242 264 456 209"/>
-        <g fill="currentColor">
-          <circle cx="145" cy="229.3" r="2.4"/><circle cx="157" cy="231.5" r=".9"/>
-          <circle cx="414" cy="208" r="1.5"/><circle cx="376" cy="106" r="1.2"/>
-          <circle cx="190" cy="133" r="1.3"/><circle cx="207" cy="142" r=".8"/>
-          <circle cx="318" cy="265" r="1"/><circle cx="124" cy="198" r=".8"/>
-        </g>
-      </g>
-    </svg>
-    <div id="stars"></div>
-    <noscript><a href="https://github.com/zsan425/rk3588-dual-pipeline">RK3588 Dual Pipeline</a> · <a href="https://github.com/zsan425/ra6t2-freertos-battery-swap">RA6T2 Battery Swap</a></noscript>
-  </section>
-  <section id="highlight" aria-label="Featured open source contribution">
-    <a id="pull" href="https://github.com/alibaba/open-code-review/pull/2444">
-      <span class="merge-line">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="6" cy="4" r="2.6"/><circle cx="6" cy="20" r="2.6"/><circle cx="18" cy="12" r="2.6"/><path d="M6 6.6v10.8M6 7c0 3 3.4 5 9.4 5"/>
-        </svg>
-        Merged PR #2444
-        <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg>
-      </span>
-      <h1><span>alibaba/</span>open-code-review</h1>
-    </a>
-    <p id="fix">I fixed a bug that let queued reviews start after the token budget ran out.</p>
-  </section>
-  <button id="dismiss" aria-label="Back to the night sky" hidden>
-    <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg>
-  </button>
-  <aside id="focus" aria-labelledby="project-name" hidden tabindex="-1">
-    <h2 id="project-name"></h2>
-    <p id="project-description"></p>
-    <small id="project-detail"></small>
-    <a id="project-link"><span>View on GitHub</span> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
-    <a id="repository" hidden>Repository</a>
-  </aside>
-  <nav hidden id="pager" aria-label="More projects"><button id="prev" aria-label="Previous stars">‹</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next stars">›</button></nav>
-</main>
-<dialog aria-labelledby="index-heading">
-  <div class="row"><h2 id="index-heading">Projects</h2><button id="close" aria-label="Close project list">×</button></div>
-  <div id="entries"></div>
-</dialog>
+  <main>
+    <h1 class="sr">Two contributions to alibaba/open-code-review</h1>
+    <article id="budget">
+      <div class="source">
+        <a href="https://github.com/alibaba/open-code-review"><span>alibaba/</span>open-code-review</a>
+        <a href="https://github.com/alibaba/open-code-review/pull/2444"><svg aria-hidden="true"><use href="#merge"/></svg>Merged #2444</a>
+      </div>
+      <div class="hero">
+        <div>
+          <h2>One fewer request<br><em>after the wait.</em></h2>
+          <p>Another review could spend the remaining tokens while a job waited. I added a second budget check when a worker becomes available.</p>
+        </div>
+        <figure>
+          <figcaption>CLI regression · review requests</figcaption>
+          <div class="count before">Before<svg aria-hidden="true" viewBox="0 0 210 26"><path d="M10 13h189"/><circle cx="10" cy="13" r="5"/><circle cx="73" cy="13" r="5"/><circle cx="136" cy="13" r="5"/><circle class="ring" cx="199" cy="13" r="10"/><circle cx="199" cy="13" r="4"/></svg><b>4</b></div>
+          <div class="count after">After<svg aria-hidden="true" viewBox="0 0 210 26"><path d="M10 13h126"/><path stroke-dasharray="3 6" d="M148 13h40"/><circle cx="10" cy="13" r="5"/><circle cx="73" cy="13" r="5"/><circle cx="136" cy="13" r="5"/><path stroke-width="2" d="M193 7l12 12m0-12-12 12"/></svg><b>3</b></div>
+        </figure>
+      </div>
+      <div class="switch" role="group" aria-label="Review dispatch" hidden>
+        <button aria-pressed="false" aria-controls="dispatch">Before the fix</button>
+        <button aria-pressed="true" aria-controls="dispatch">After the fix</button>
+      </div>
+      <ol id="dispatch" aria-label="Review dispatch steps" aria-live="polite" aria-atomic="true">
+        <li>Check budget<small>Enough tokens</small></li>
+        <li>Wait for a worker<small>Budget runs out</small></li>
+        <li class="change"><span>Check again<small>No tokens left</small></span><span hidden>No recheck<small>Earlier result reused</small></span></li>
+        <li class="change end"><span>Skip request<small>Release the slot</small></span><span hidden>Send request<small>Over budget</small></span></li>
+      </ol>
+      <div class="notes">
+        <details><summary>Test conditions</summary>
+          <p>In this CLI test the original version made four review requests in 3 of 3 runs. The fix made three in 5 of 5 runs on Windows and 5 of 5 on Linux. Grouping requests were counted separately.</p>
+          <p>The example illustrates one worker. The budget is still a soft limit. Reviews already running can finish. The PR records a separate race in the full test suite.</p>
+        </details>
+        <a href="https://github.com/alibaba/open-code-review/pull/2444/files">View changes <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </article>
+    <article id="alignment">
+      <div class="source">
+        <a href="https://github.com/alibaba/open-code-review"><span>alibaba/</span>open-code-review</a>
+        <a href="https://github.com/alibaba/open-code-review/pull/2460"><svg aria-hidden="true"><use href="#merge"/></svg>Merged #2460</a>
+      </div>
+      <div class="hero">
+        <div>
+          <h2>Same 40 bytes.<br><em>Now aligned.</em></h2>
+          <p>Windows could reject a misaligned buffer, forcing the session cache to reread unchanged journals. I aligned the buffer to 8 bytes so the cache could check the file’s change time.</p>
+        </div>
+        <figure>
+          <figcaption>Windows amd64 · buffer alignment</figcaption>
+          <div class="count before">Before<div class="bytes" aria-hidden="true"></div><b>4 B</b></div>
+          <div class="count after">After<div class="bytes" aria-hidden="true"></div><b>8 B</b></div>
+        </figure>
+      </div>
+      <div class="switch" role="group" aria-label="Cache lookup" hidden>
+        <button aria-pressed="false" aria-controls="cache">Before the fix</button>
+        <button aria-pressed="true" aria-controls="cache">After the fix</button>
+      </div>
+      <ol id="cache" aria-label="Cache lookup steps" aria-live="polite" aria-atomic="true">
+        <li>List sessions<small>Unchanged journal</small></li>
+        <li class="change"><span>8-byte alignment<small>Buffer size stays 40 B</small></span><span hidden>4-byte alignment<small>40 B, possibly misaligned</small></span></li>
+        <li class="change"><span>Read change time<small>Cache entry validated</small></span><span hidden>Buffer rejected<small>No change time</small></span></li>
+        <li class="change end"><span>Reuse summary<small>Skip parsing</small></span><span hidden>Reparse journal<small>Same output, extra work</small></span></li>
+      </ol>
+      <div class="notes">
+        <details><summary>Test conditions</summary>
+          <p>A zero-length array of <code>atomic.Uint64</code> gives the buffer 8-byte alignment without adding storage. The diagram compares alignment requirements. The original layout could still land on an 8-byte boundary by chance.</p>
+          <p>On Windows amd64, ten targeted cache tests failed before the change. All ten passed in three runs with the race detector after the fix. The full suite passed 28 of 29 packages, with a timeout also observed on the original version. Windows arm64 was compile-checked only.</p>
+        </details>
+        <a href="https://github.com/alibaba/open-code-review/pull/2460/files">View changes <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </article>
+    <section aria-labelledby="projects">
+      <h2 id="projects">My projects</h2>
+      <a class="project" href="https://github.com/zsan425/rk3588-dual-pipeline"><b>RK3588 Dual Pipeline</b><span>H.264 recording and NPU inference from a single camera feed.</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="project" href="https://github.com/zsan425/ra6t2-freertos-battery-swap"><b>RA6T2 Battery Swap</b><span>Two microcontrollers coordinate motion and battery management.</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+  </main>
+  <footer><a href="sky.html">The world is made of stars and the boundless sky. <svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>
 </body>
 </html>
