@@ -4,15 +4,17 @@ body,h2,p {margin:0}
 [hidden] {display:none!important}
 main {isolation:isolate;position:relative;overflow:hidden;height:100vh;height:100svh;min-height:320px;--sx:30%;--sy:49%}
 .landscape,.landscape::before,.landscape::after,#map,#stars {position:absolute;inset:0}
-.landscape {z-index:-1;background:#07152c url(canopy.webp) center/100% 100%;transition:transform 1.25s var(--ease),filter 1s}
+.landscape {z-index:-1;background:#07152c url(ridges.webp) center/cover;transition:transform 1.25s var(--ease),filter 1s}
 .landscape::before {content:'';background:url(canopy-aurora.webp) center/100% 100%;opacity:0;transition:opacity 2.6s ease-in-out}
 .north .landscape::before {opacity:1}
-.landscape::after {content:'';background:linear-gradient(#03091b30,transparent 24%,transparent 77%,#02071148),radial-gradient(ellipse,transparent 44%,#02081a27);transition:opacity 1s}
+.landscape::after {content:'';background:linear-gradient(#03091b49,transparent 29%,transparent 64%,#0207115c),radial-gradient(ellipse at 15% 88%,#040e21f7 4%,#051329d9 24%,transparent 57%);transition:opacity .7s}
+.focused .landscape::after {opacity:.32}
 header,.row,.home,.tools,button,nav {display:flex;align-items:center}
 header {position:absolute;z-index:3;top:clamp(12px,3.6vh,54px);left:5%;right:5%;justify-content:space-between}
 a,button {color:inherit;text-decoration:none;transition:color .25s}
 button {font:inherit;cursor:pointer;border:0;background:none;padding:0;justify-content:center;min-width:44px;min-height:44px}
-.home {width:44px;height:44px;justify-content:center}
+.home,#index {height:44px;gap:12px;font-size:16px;font-weight:500;letter-spacing:-.025em}
+.home:hover {color:var(--star)}
 .tools {gap:clamp(8px,1.3vw,24px)}
 #aurora {opacity:.78;transition:color .4s,opacity .4s}
 #aurora[aria-pressed=true],button:hover,#aurora:hover {color:#a0ffdb;opacity:1}
@@ -23,8 +25,10 @@ button {font:inherit;cursor:pointer;border:0;background:none;padding:0;justify-c
 /* The entire 60px target remains usable at all three sizes. */
 .star {--size:.68;--glow:.16;--tint:#a2ffe5}
 .star[data-size="medium"] {--size:.92;--glow:.23}
-.star[data-size="large"] {--size:1.18;--glow:.31}
+.star[data-size="large"] {--size:1.32;--glow:.34}
 .star.gold {--tint:#ffe1a1}
+@media(min-height:620px){.star.gold .label {top:auto;bottom:calc(100% + 2px)}}
+.star.gold:not(.selected) .gem {background:#ffefd3;box-shadow:0 0 5px 2px #fff4d4,0 0 14px 6px #ffbb62,0 0 40px 16px #ffa74a90}
 .gem {width:6px;height:6px;border-radius:50%;background:white;
   box-shadow:0 0 5px 1px white,0 0 11px 2px var(--star),0 0 22px 4px var(--star);
   opacity:.92;transform:scale(var(--size));
@@ -36,11 +40,25 @@ button {font:inherit;cursor:pointer;border:0;background:none;padding:0;justify-c
 .star:is(:hover,:focus-visible){z-index:1}
 .label {position:absolute;top:calc(100% + 4px);white-space:normal;overflow-wrap:anywhere;width:max-content;
   max-width:min(72vw,310px);left:50%;transform:translateX(clamp(calc(14px - var(--anchor)), -50%, calc(100vw - var(--anchor) - 100% - 14px)));
-  text-shadow:0 1px 4px #020617,0 0 14px #020617;color:var(--tint);font:500 clamp(14px,1.25vw,18px)/1.25 system-ui;
+  text-shadow:0 1px 3px #020617,0 0 5px #020617,0 0 9px #020617,0 0 16px #020617;color:var(--tint);font:500 clamp(14px,1.25vw,18px)/1.25 system-ui;
   opacity:0;pointer-events:none;transition:opacity .22s}
 .star:not(.selected):is(:hover,:focus-visible) .gem {opacity:1;transform:scale(calc(var(--size) + .38))}
 .star:is(:hover,:focus-visible) .label {opacity:1}
 
+#highlight {position:absolute;left:6%;bottom:9%;width:min(72%,850px);transition:opacity .32s,transform .48s var(--ease)}
+.focused #highlight {opacity:0;transform:translateY(12px);pointer-events:none}
+#pull {display:inline-block;max-width:100%;color:#fff}
+.merge-line {display:flex;align-items:center;gap:9px;color:#ffda9e;font-size:clamp(14px,1.16vw,19px);font-weight:550;line-height:1.35}
+.arrow {transition:transform .25s var(--ease)}
+#pull:hover .arrow,#pull:focus-visible .arrow {transform:translate(3px,-3px)}
+#pull:hover h1 {color:#ffebca}
+h1 {margin:14px 0 12px;font-size:clamp(36px,4.7vw,76px);line-height:1.1;font-weight:550;letter-spacing:-.055em;transition:color .25s}
+h1 span {font-weight:350;color:#cad8e8}
+#fix {font-size:clamp(16px,1.36vw,22px);letter-spacing:-.012em;line-height:1.5;color:#e0eaf6;max-width:44ch;text-wrap:pretty}
+#highlight,#pager {text-shadow:0 1px 10px #020c1c99}
+#repository {display:inline-flex;align-items:center;min-height:44px;margin-left:24px;color:#e0eaf6}
+#repository:hover {color:var(--star)}
+#focus.gold #project-name {font-size:clamp(32px,4.3vw,70px)}
 nav {position:absolute;right:4%;bottom:4%;gap:4px;font-size:13px}
 nav button,#close {font:300 28px/1 system-ui}
 /* Darken the sky only behind the text. Keep the treetops and horizon in focus. */
@@ -91,20 +109,27 @@ dialog::backdrop {background:#020a19dc;backdrop-filter:blur(8px)}
 .item:hover b,.item.gold b {color:var(--star)}
 noscript {position:absolute;left:10%;right:10%;top:42%;text-align:center}
 @media(max-aspect-ratio:7/5){
-  .landscape {background-image:url(canopy-square.webp)}
+  .landscape {background-image:url(ridges-square.webp)}
   .landscape::before {background-image:url(canopy-aurora-square.webp)}
 }
 @media(max-aspect-ratio:7/10){
-  .landscape {background-image:url(canopy-tall.webp)}
+  .landscape {background-image:url(ridges-tall.webp)}
   .landscape::before {background-image:url(canopy-aurora-tall.webp)}
 }
 @media(max-width:760px),(max-aspect-ratio:1/1){
   header {left:4%;right:4%}
   #dismiss {right:4%}
-  nav {bottom:19%;right:3%}
+  nav {bottom:1%;right:3%}
+  .home,#index {font-size:15px;gap:8px}
 }
 @media(max-aspect-ratio:1/1),(max-width:560px) and (min-height:520px){
   main {--sx:50%;--sy:25%}
+  #highlight {left:7%;width:86%;bottom:max(12%,calc(54px + env(safe-area-inset-bottom)))}
+  h1 {font-size:clamp(28px,8.8vw,60px);margin:12px 0}
+  h1 span {display:block;font-size:.64em;letter-spacing:-.03em;margin-bottom:4px}
+  #fix {max-width:35ch}
+  .landscape::after {background:linear-gradient(#03091b5c,transparent 32%,transparent 45%,#031126b3 62%,#030e20ec 96%)}
+  #focus.gold #project-name {font-size:clamp(28px,8.4vw,54px)}
   #map::before {background:linear-gradient(180deg,#01091b22 10%,#020b1a33 25%,#030f22d6 45%,#020b18da 75%,#020b1866)}
   .trail {width:min(96vw,48svh)}
   .star.selected .gem {transform:scale(1.55)}
@@ -118,12 +143,20 @@ noscript {position:absolute;left:10%;right:10%;top:42%;text-align:center}
   #project-link {margin-top:20px}
 }
 @media(max-height:650px){
+  #highlight {bottom:10%}
+  h1 {margin:6px 0;font-size:clamp(27px,4.4vw,40px)}
+  #fix {line-height:1.36;font-size:15px}
   #project-name {font-size:clamp(34px,min(6vw,10svh),48px)}
   #project-description {font-size:15px;margin-top:12px;line-height:1.45}
   #project-detail {margin-top:10px}
   #project-link {margin-top:10px;font-size:15px}
 }
 @media(max-height:520px) and (orientation:landscape){
+  header {top:1%}
+  #highlight {bottom:5%;width:72%}
+  #fix {max-width:52ch;font-size:14px}
+  h1 {font-size:clamp(22px,4vw,30px)}
+  .merge-line {font-size:13px}
   main {--sx:25%;--sy:50%}
   .star.selected .gem {transform:scale(1.32)}
   #focus {left:45%;width:51%;top:55%;max-height:84%}
@@ -131,5 +164,8 @@ noscript {position:absolute;left:10%;right:10%;top:42%;text-align:center}
   #project-description {font-size:14px}
   #project-link {margin-top:4px}
   #dismiss {right:1%;top:1%}
+}
+@media(max-height:520px) and (orientation:portrait){
+  main {min-height:480px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after {animation:none!important;transition:none!important}}
